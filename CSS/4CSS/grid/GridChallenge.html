@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .Item{
+            border: 1px solid black;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            display: grid;
+            height: 600px;
+            width: 600px;
+            grid-template-areas: "side-bar nav nav2" "side-bar main-content side-content" "footer footer footer";
+            gap: 10px;
+            grid-template-columns: 0.55fr 0.5fr 0.55fr 0.25fr 1fr 0.5fr;
+            
+
+        }
+        .item1{
+            background-color: yellow;
+            grid-area: nav;
+            height: 110px;
+            width:300px;
+            border-radius: 6px;
+        }
+        .item2{
+            grid-area: nav2;
+            width: 150px;
+            height: 110px;
+            background-color: white;
+            border-radius: 6px;
+        }
+        .item3{
+            grid-area:side-bar ;
+            height: 520px;
+            width: 200px;
+            background-color: purple;
+            border-radius: 6px;
+
+        }
+
+        .item4{
+            grid-area:main-content ;
+            height: 400px;
+            width: 300px;
+            background-color: pink;
+            border-radius: 6px;
+
+            
+        }
+        .item5{
+            grid-area: side-content;
+            height:400px ;
+            width: 150px;
+            background-color: brown;
+            border-radius: 6px;
+        }
+        .item6{
+            grid-area: footer;
+            background-color: green;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="Item item1">Box1</div>
+        <div class="Item item2">Box2</div>
+        <div class="Item item3">Box3</div>
+        <div class="Item item4">Box4</div>
+        <div class="Item item5">Box5</div>
+        <div class="Item item6">Box6</div>
+
+    </div>
+</body>
+</html>

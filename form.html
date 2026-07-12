@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Project World</title>
+    <style>
+        /* Bare-minimum clean CSS */
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; line-height: 1.6; }
+        nav { background: #333; padding: 10px; border-radius: 4px; display: flex; gap: 15px; align-items: center; }
+        nav a { color: white; text-decoration: none; cursor: pointer; font-weight: bold; }
+        nav span { color: yellow; margin-left: auto; }
+        .page { display: none; margin-top: 20px; border: 1px solid #ccc; padding: 20px; border-radius: 4px; background: #fff; }
+        .card { border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 4px; }
+        input, textarea { display: block; width: 100%; padding: 8px; margin: 10px 0; box-sizing: border-box; }
+        button { padding: 8px 15px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button.blue { background: #007bff; }
+    </style>
+</head>
+<body>
+
+    <!-- Simple Navigation -->
+    <nav>
+        <a onclick="go('home')">Home</a>
+        <a onclick="go('projects')">Project World</a>
+        <a onclick="go('login')">Sign In</a>
+        <a onclick="go('register')">Sign Up</a>
+        <span id="nav-user"></span>
+    </nav>
+
+    <!-- Page 1: Home -->
+    <div id="home" class="page" style="display: block;">
+        <h2>Home Page</h2>
+        <p>Welcome! Check out the Project World or Sign Up to add your own projects.</p>
+    </div>
+
+    <!-- Page 2: Register (Sign Up) -->
+    <div id="register" class="page">
+        <h2>Sign Up</h2>
+        <input id="reg-name" placeholder="Full Name">
+        <input id="reg-phone" placeholder="Phone Number">
+        <input id="reg-email" placeholder="Email">
+        <input id="reg-pass" type="password" placeholder="Password">
+        <button onclick="signUp()">Register</button>
+        <p>Already a user? <a onclick="go('login')" style="cursor:pointer; color:blue;">Sign In</a></p>
+    </div>
+
+    <!-- Page 3: Login (Sign In) -->
+    <div id="login" class="page">
+        <h2>Sign In</h2>
+        <input id="login-email" placeholder="Email">
+        <input id="login-pass" type="password" placeholder="Password">
+        <button class="blue" onclick="signIn()">Login</button>
+        <p>New user? <a onclick="go('register')" style="cursor:pointer; color:blue;">Sign Up</a></p>
+    </div>
+
+    <!-- Page 4: Project World -->
+    <div id="projects" class="page">
+        <h2>Project World Showcase</h2>
+        
+        <!-- Add Project Section (visible only to logged-in users) -->
+        <div id="p-add" style="display: none; border: 1px dashed green; padding: 15px; margin-bottom: 20px;">
+            <h3>Add New Project</h3>
+            <input id="proj-title" placeholder="Project Title">
+            <textarea id="proj-desc" placeholder="Project Description"></textarea>
+            <button onclick="addProject()">Publish</button>
+        </div>
+
+        <div id="list"></div>
+    </div>
+
+    <script>
+        // Load data from LocalStorage
+        let users = JSON.parse(localStorage.getItem('users') || "[]");
+        let projects = JSON.parse(localStorage.getItem('projects') || "[]");
+        let user = JSON.parse(localStorage.getItem('user') || "null");
+
+        // Routing Engine (Show chosen section, hide others)
+        function go(id) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            
+            // Update auth state in nav and add project display
+            document.getElementById('nav-user').innerText = user ? "Hello, " + user.name : "";
+            document.getElementById('p-add').style.display = user ? "block" : "none";
+            
+            if (id === 'projects') render();
+        }
+
+        // Register user handler
+        function signUp() {
+            let name = document.getElementById('reg-name').value.trim();
+            let phone = document.getElementById('reg-phone').value.trim();
+            let email = document.getElementById('reg-email').value.trim();
+            let pass = document.getElementById('reg-pass').value;
+
+            if (!name || !phone || !email || !pass) return alert("Please fill all fields!");
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert("Invalid email!");
+            if (users.find(u => u.email === email)) return alert("Email already registered!");
+
+            users.push({ name, phone, email, pass });
+            localStorage.setItem('users', JSON.stringify(users));
+            alert("Registration successful!");
+            go('login');
+        }
+
+        // Login user handler
+        function signIn() {
+            let email = document.getElementById('login-email').value.trim();
+            let pass = document.getElementById('login-pass').value;
+
+            let u = users.find(x => x.email === email);
+            if (!u) return alert("Invalid Email! User not found.");
+            if (u.pass !== pass) return alert("Wrong password!");
+
+            user = u;
+            localStorage.setItem('user', JSON.stringify(user));
+            alert("Signed in successfully!");
+            go('projects');
+        }
+
+        // Add new project handler
+        function addProject() {
+            let title = document.getElementById('proj-title').value.trim();
+            let desc = document.getElementById('proj-desc').value.trim();
+            if (!title || !desc) return alert("Please enter title and description!");
+
+            projects.unshift({ title, desc, author: user.name, likes: 0 });
+            localStorage.setItem('projects', JSON.stringify(projects));
+            
+            // Clear inputs
+            document.getElementById('proj-title').value = '';
+            document.getElementById('proj-desc').value = '';
+            render();
+        }
+
+        // Like handler
+        function like(i) {
+            projects[i].likes++;
+            localStorage.setItem('projects', JSON.stringify(projects));
+            render();
+        }
+
+        // Render projects list in DOM
+        function render() {
+            document.getElementById('list').innerHTML = projects.length === 0 
+                ? "<p>No projects yet.</p>" 
+                : projects.map((p, i) => `
+                    <div class="card">
+                        <h3>${p.title}</h3>
+                        <p>${p.desc}</p>
+                        <small>By: ${p.author}</small><br><br>
+                        <button class="blue" onclick="like(${i})">Like (${p.likes})</button>
+                    </div>
+                `).join('');
+        }
+
+        // Run application
+        go(user ? 'projects' : 'home');
+    </script>
+</body>
+</html>
+http://localhost:3000/info/shivang/mycollege
+http://localhost:3000/details?name=shivang&college=mycollege

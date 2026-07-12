@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transform - CSS</title>
+    <style>
+        .container{
+            display: grid;
+            gap: 10px;
+        
+        }
+        .container:hover .item1{
+          transform: translateX(1350px);
+          
+          transition-timing-function: ease;
+
+        }
+        .container:hover .item2{
+          transform: translateX(1350px);
+         
+          transition-timing-function: ease-in;
+
+        }
+        .container:hover .item3{
+          transform: translateX(1350px);
+          
+          transition-timing-function: ease-out;
+
+        }
+        .container:hover .item4{
+          transform: translateX(1350px);
+          
+          transition-timing-function: ease-in-out;
+
+        }
+        .container:hover .item5{
+          transform: translateX(1350px);
+         
+          transition-timing-function: linear;
+
+        }
+        .item{
+            
+            height: 100px;
+            width: 1500px;
+            border-radius: 10px;
+            display: flex;
+            transition-duration: 3s;
+            
+            
+        }
+ 
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item item1"><img src="download (4).webp" alt=""></div>
+        <div class="item item2"><img src="OIP (3).webp" alt=""></div>
+        <div class="item item3"><img src="OIP (4).webp" alt=""></div>
+        <div class="item item4"><img src="download (3).webp" alt=""></div>
+        <div class="item item5"><img src="OIP (5).webp" alt=""></div>
+    </div>
+</body>
+</html>

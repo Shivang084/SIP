@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            display: grid;
+            /* grid-template-columns: 1fr 1fr; */
+            grid-template-areas: "nav nav nav" "side-content main-content main-content" "footer footer footer";
+        }
+        .Item{
+            border: 1px solid black;
+            height: 100px;
+            
+        }
+        .item1 {
+            background-color: orange;
+            grid-area: nav;
+        }
+        .item2 {
+            background-color:orange;
+            grid-area: nav;
+        }
+        .item3 {
+            background-color: rgb(68, 66, 63);
+            grid-area: side-content;
+        }
+        .item4 {
+            background-color:aquamarine;
+            grid-area: main-content;
+
+            
+        }
+        .item5 {
+            background-color: aqua;
+            grid-area: footer ;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="Item item1">Box1</div>
+        <div class="Item item2">Box2</div>
+        <div class="Item item3">Box3</div>
+        <div class="Item item4">Box4</div>
+        <div class="Item item5">Box5</div>
+
+    </div>
+</body>
+</html>

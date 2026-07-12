@@ -1,0 +1,152 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Hello Guys</h1>
+    </div>
+    <div id="box">
+        <p>whatsup babua</p>
+    </div>
+    <ul>
+        <li>item</li>
+        <li>item</li>
+        <li>item</li>
+        <li>item</li>
+    </ul>
+    
+
+    <script>
+        // const cont = document.getElementsByClassName('conatiner')
+        // console.log(cont);
+
+        // const tag = document.getElementsByTagName('h1')
+        // console.log(tag);
+
+        // const ids = document.getElementById('box')
+        // console.log(ids)
+
+        const cont = document.querySelector('#conatiner')
+        console.log(cont);
+
+        const tag = document.querySelector('h1')
+        console.log(tag);
+
+        // const ids = document.querySelector('#box')
+        // console.log(ids)
+        // ids.style.color = 'red'
+
+
+       document.querySelector('#box').style.color = 'red'
+
+
+        const uls = document.querySelectorAll('li')
+        uls.forEach(element =>{
+            console.log(element)
+            element.style.color = 'black'
+            element.style.listStyle = 'none'
+            element.style.backgroundColor = 'Pink'
+            element.style.fontSize = '10px'
+        });
+
+
+
+
+    </script>
+</body>
+
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+         box-sizing: border-box;
+         font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, blue, aqua);
+    }
+    .box{
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+    h3{
+        font-size: 50px;
+        width: 80px;
+        text-align: center;
+        color: black;
+    }
+    button{
+        border: none;
+        padding: 12px 25px;
+        font-size: 18px;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        color: aliceblue;
+    }
+    .inc{
+        background-color: greenyellow;
+    }
+    .inc:hover{
+        background: green;
+        transform: scale(1.05);
+    }
+    .dec{
+        background: red;
+    }
+    .dec:hover{
+        background: red;
+        transform: scale(1.05);
+    }
+    button:active{
+        transform: scale(0.95);
+    }
+</style>
+<body>
+    <div class="box">
+        <button class="inc">inc</button>
+        <h3>0</h3>
+        <button class="dec">dec</button>
+    </div>
+    <script>
+        const inc = document.querySelector('.inc');
+        const count = document.querySelector('h3');
+       
+        inc.addEventListener('click', () => {
+           count.innerHTML = Number(count.innerHTML) +13;
+        });
+
+        const dec = document.querySelector('.dec');
+        dec.addEventListener('click', () => {
+            count.innerHTML = Math.max(0, Number ( count.innerHTML) - 2);
+        });
+    </script>
+</body>
+</html>

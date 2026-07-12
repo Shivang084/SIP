@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            display: grid;
+            /* grid-template-columns: 200px 20px; */
+            /* grid-template-columns: 1fr 1fr 1fr; */
+            /* grid-template-rows: 1fr 1fr 1fr; */
+            grid-template-columns: repeat(3, 1fr);
+            height: 750px;
+            /* grid-template-rows: repeat(3, 1fr); */
+            /* grid-template-columns: minmax(5px 300px); */
+            
+            
+
+        }
+        .Item{
+          border: 1px solid black;
+          height: 100px;
+          width: 100px;  
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        #item5 {
+            grid-area: 2/2;
+        }
+
+
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="Item">Box 1</div>
+        <div class="Item">Box 2</div>
+        <div class="Item">Box 3</div>
+        <div class="Item">Box 4</div>
+        <div class="Item" id="item5">Box 5</div>
+
+    </div>
+</body>
+</html>

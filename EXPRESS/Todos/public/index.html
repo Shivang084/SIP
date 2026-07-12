@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1>To do App</h1>
+    <input type="text" class="inp" placeholder="Enter your task" name="inpt">
+    <button>Submit</button>
+    <ul class="taskL
+    ist"></ul>
+
+
+    <script>
+        const inp = document.querySelector('.inp');
+        const btn = document.querySelector('button')
+        const taskList = document.querySelector('.taskList');
+
+        btn.addEventListener('click',async() =>{
+            let task = inp.value;
+            let {data}= await axios.get(`/addtask?work=${task}`);
+            console.log(data)
+           
+           
+           function updateTodos (data) {
+           taskList.innerHTML="";
+            data.forEach(e => {
+                let li = document.createElement('li');
+                li.classList.add('taskName');
+                li.innerHTML = `<span class="pan">${e}</span>
+                                <div class="btnGroup">
+                                    <button class="upBtn">Up</button>
+                                    <button class="downBtn">Down</button>
+                                    <button class="delBtn">Del</button>
+                                    </div>`
+                taskList.appendChild(li);
+                li.style.listStyle = "none"
+            });
+            inp.value=""
+        }
+        btn.addEventListener('click' , async()=> {
+            let task = inp.value;
+            let(data) = await axios.get(`/addtask?work=${task}`);
+                console.log(data)
+                updateTodo{data}
+         })
+
+         async function loadTodos(){
+            try{
+                let {data} = await axios.get(`/Todos?work=${task}`)
+                updateTodos{data}
+            }
+          catch{()}  
+         }
+
+        })
+        
+    </script>
+</body>
+
+</html>
